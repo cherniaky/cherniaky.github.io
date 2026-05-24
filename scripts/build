@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -o allexport
+if [[ -f .env ]]; then
+  source .env
+fi
+set +o allexport
+
+mkdir -p _build
+rm -rf _build/*
+cp favicon.png _build/
+if [[ -f CNAME ]]; then
+  cp CNAME _build/
+fi
+cp -r fonts _build/
+./scripts/og-image.js --all
+cp -r assets _build/
+cp -r figma _build/
+./scripts/make.js "$*"
